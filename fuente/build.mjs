@@ -35,6 +35,6 @@ const man = { name: "Génesis · El universo del pensamiento humano", short_name
   icons: [{ src: "icono-192.png", sizes: "192x192", type: "image/png" }, { src: "icono-512.png", sizes: "512x512", type: "image/png" }, { src: "icono-mask-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }, { src: "icono.svg", sizes: "any", type: "image/svg+xml" }] };
 fs.writeFileSync(path.join(R, "manifest.webmanifest"), JSON.stringify(man, null, 1));
 const ver = crypto.createHash("sha1").update(web, "utf8").digest("hex").slice(0, 10);
-const ret = "[" + fs.readdirSync(path.join(R, "retratos")).map(f => "retratos/" + f).sort().map(s => JSON.stringify(s)).join(", ") + "]";
+const ret = "[" + fs.readdirSync(path.join(R, "retratos", "mini")).filter(f => f.endsWith(".jpg")).map(f => "retratos/mini/" + f).sort().map(s => JSON.stringify(s)).join(", ") + "]";
 fs.writeFileSync(path.join(R, "sw.js"), rd("sw_template.js").replace("__VER__", ver).replace("__VER__", ver).replace("__RETRATOS__", ret));
 console.log(`Listo: ${n} pensadores · ${files.length} archivos de datos · versión ${ver}`);

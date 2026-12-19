@@ -16,7 +16,7 @@
 <title>Génesis · El universo del pensamiento humano</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Layout: un cosmos a pantalla completa (eje temporal izq.→der.) con índice y ficha flotando en cristal. Diseño deliberadamente nocturno en un solo tema. */
 :root{
@@ -2701,8 +2701,9 @@ const inFilter=d=>(!eraFilter||d.e===eraFilter)&&(!ramaFilter||RAMA_DE[d.id].spl
 const ST={pendiente:{n:"Pendiente",c:"#8E9BC0",i:"○"},curso:{n:"En curso",c:"#FFD873",i:"◐"},leido:{n:"Leído",c:"#7CF29A",i:"●"}};
 const commonsImg = id => (typeof RETRATOS!=="undefined"&&RETRATOS[id]) ? "retratos/"+encodeURIComponent(id)+".jpg" : null;
 const imgOf = id => portraits[id]?.assetId ? "/_blob/"+encodeURIComponent(String(portraits[id].assetId)) : commonsImg(id);
-const avatar = (id,cls="av") => { const p=byId[id], src=imgOf(id), c=col(id);
-  return `<span class="${cls}" style="background:radial-gradient(circle at 35% 30%,${c}cc,${c}33 70%);box-shadow:0 0 10px -2px ${c};color:${p.e==="act"?"#0B1020":"inherit"}">${src?`<img src="${src}" alt="">`:initial(p)}</span>`; };
+const miniOf = id => portraits[id]?.assetId ? imgOf(id) : ((typeof RETRATOS!=="undefined"&&RETRATOS[id]) ? "retratos/mini/"+encodeURIComponent(id)+".jpg" : null);
+const avatar = (id,cls="av") => { const p=byId[id], src=miniOf(id), c=col(id);
+  return `<span class="${cls}" style="background:radial-gradient(circle at 35% 30%,${c}cc,${c}33 70%);box-shadow:0 0 10px -2px ${c};color:${p.e==="act"?"#0B1020":"inherit"}">${src?`<img src="${src}" alt="" loading="lazy" decoding="async">`:initial(p)}</span>`; };
 
 /* ---------- Estrellas ---------- */
 const cv=document.getElementById("stars"), cx=cv.getContext("2d"); let stars=[];
@@ -3025,7 +3026,7 @@ document.getElementById("pfile").addEventListener("change",async e=>{
 });
 
 function paintPortraits(){
-  nodeSel.select("image.pic").attr("href",d=>imgOf(d.id)).attr("hidden",d=>imgOf(d.id)?null:true);
+  nodeSel.select("image.pic").attr("href",d=>miniOf(d.id)).attr("hidden",d=>miniOf(d.id)?null:true);
   nodeSel.select("text.ini").attr("hidden",d=>imgOf(d.id)?true:null);
 }
 function markBooks(){ nodeSel.select("circle.book").attr("hidden",d=>(books[d.id]||[]).length?null:true); }
